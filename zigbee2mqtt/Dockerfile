@@ -1,17 +1,17 @@
 # Build stage
 # https://github.com/hassio-addons/addon-debian-base
 # Remember to update build file as well
-ARG BUILD_FROM=ghcr.io/hassio-addons/debian-base:9.5.2
+ARG BUILD_FROM=ghcr.io/hassio-addons/debian-base:9.6.0
 FROM ${BUILD_FROM} AS builder
 
 # Set Zigbee2MQTT Version. Needs to be after FROM
 # https://github.com/Koenkk/zigbee2mqtt/releases
-ARG ZIGBEE2MQTT_VERSION=2.14.3
+ARG ZIGBEE2MQTT_VERSION=2.14.4
 
 # Set shell
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
-# Setup Node.js 20 (LTS) and build dependencies
+# Setup Node.js 24 (LTS) and build dependencies
 RUN curl -fsSL https://deb.nodesource.com/setup_24.x | bash - \
     && apt-get update \
     && apt-get install -y --no-install-recommends \
@@ -41,7 +41,7 @@ RUN pnpm install --frozen-lockfile \
 # Runtime stage
 # https://github.com/hassio-addons/addon-debian-base
 # Remember to update build file as well
-ARG BUILD_FROM=ghcr.io/hassio-addons/debian-base:9.5.2
+ARG BUILD_FROM=ghcr.io/hassio-addons/debian-base:9.6.0
 FROM ${BUILD_FROM}
 
 # Set shell
